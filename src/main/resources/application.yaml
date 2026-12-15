@@ -1,0 +1,11 @@
+spring:
+  application:
+    name: tasks-api
+  datasource:
+    url: jdbc:postgresql://localhost:5432/app
+    username: app
+    password: app
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
