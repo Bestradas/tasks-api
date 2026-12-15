@@ -21,7 +21,7 @@ import lombok.NoArgsConstructor;
 @Table(name = "tasks")
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED) // required by JPA, hidden from callers
-public  class Task {
+public class Task {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -33,11 +33,10 @@ public  class Task {
     @Column(length = 2000)
     private String description;
 
-
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
     private TaskStatus status;
-    
+
     private LocalDate dueDate;
 
     @Column(nullable = false, updatable = false)
@@ -45,8 +44,7 @@ public  class Task {
     @Column(nullable = false)
     private Instant updatedAt;
 
-
-    public Task(String title, String description,LocalDate dueDate) {
+    public Task(String title, String description, LocalDate dueDate) {
         this.title = title;
         this.description = description;
         this.status = TaskStatus.TODO;
@@ -62,6 +60,10 @@ public  class Task {
     @PreUpdate
     void OnUpdate() {
         this.updatedAt = Instant.now();
+    }
+
+    public void advance() {
+        status = status.next();
     }
 
 }
