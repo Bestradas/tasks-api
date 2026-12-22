@@ -8,13 +8,13 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.annotation.Import;
 import org.springframework.jdbc.core.simple.JdbcClient;
 
-import dev.bryan.tasks_api.TestcontainersConfiguration;
+import dev.bryan.tasks_api.TestContainersConfiguration;
 import jakarta.transaction.Transactional;
 
 @SpringBootTest
-@Import(TestcontainersConfiguration.class)
+@Import(TestContainersConfiguration.class)
 @Transactional // each test rolls back, so tests don't affect each other
-public class TaskRepositoryTest {
+class TaskRepositoryTest {
 
     @Autowired
     TaskRepository taskRepository;
@@ -23,7 +23,7 @@ public class TaskRepositoryTest {
     JdbcClient jdbcClient;
 
     @Test
-    void flywayAppliedTheMigration(){
+    void flywayAppliedTheMigration() {
         var applied = jdbcClient.sql("""
                 SELECT count(*) FROM flyway_schema_history WHERE success
                 """).query(Integer.class).single();
@@ -32,9 +32,9 @@ public class TaskRepositoryTest {
     }
 
     @Test
-    void savesATaskWithDefaults(){
-        
-        var saved = taskRepository.saveAndFlush(new Task("Write roadmap",  null, null));
+    void savesATaskWithDefaults() {
+
+        var saved = taskRepository.saveAndFlush(new Task("Write roadmap", null, null));
 
         assertThat(saved.getId()).isNotNull();
         assertThat(saved.getStatus()).isEqualTo(TaskStatus.TODO);
@@ -43,10 +43,10 @@ public class TaskRepositoryTest {
 
     @Test
     void findsTasksByStatus() {
-        taskRepository.saveAndFlush(new Task("First",  null, null));
+        taskRepository.saveAndFlush(new Task("First", null, null));
 
         assertThat(taskRepository.findByStatus(TaskStatus.TODO)).hasSize(1);
         assertThat(taskRepository.findByStatus(TaskStatus.DONE)).isEmpty();
     }
-    
+
 }
